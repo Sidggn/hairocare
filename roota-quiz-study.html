@@ -1,0 +1,687 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap');
+
+  #roota-root {
+    --bg: #F6F2E9;
+    --ink: #26332E;
+    --ink-soft: rgba(38,51,46,.62);
+    --sage: #52695C;
+    --sage-deep: #354339;
+    --line: rgba(38,51,46,.16);
+    --card: #FFFFFF;
+    --gold: #A9812E;
+    --danger: #A6432F;
+    --radius: 18px;
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    min-height: 640px;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+  #roota-root *, #roota-root *::before, #roota-root *::after { box-sizing: border-box; }
+  #roota-root .rt-shell { width: 100%; max-width: 460px; padding: 32px 20px 60px; }
+
+  #roota-root .rt-eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--sage); font-weight: 600; }
+  #roota-root h1.rt-h1 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 28px; line-height: 1.15; margin: 10px 0 6px; }
+  #roota-root h2.rt-h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 21px; line-height: 1.25; margin: 4px 0 4px; }
+  #roota-root .rt-em { font-style: italic; font-weight: 500; color: var(--sage-deep); }
+  #roota-root .rt-p { font-size: 14.5px; line-height: 1.55; color: var(--ink); margin: 10px 0; }
+  #roota-root .rt-muted { color: var(--ink-soft); font-size: 13px; }
+  #roota-root .rt-sub { font-size: 13px; color: var(--ink-soft); margin: -2px 0 14px; }
+
+  #roota-root .rt-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-top: 16px; box-shadow: 0 1px 2px rgba(38,51,46,.05); animation: rtCardIn .35s ease; }
+  #roota-root .rt-center { text-align: center; }
+
+  #roota-root .rt-progress { height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; margin-top: 4px; }
+  #roota-root .rt-progress-fill { height: 100%; background: var(--sage); transition: width .35s ease; }
+  #roota-root .rt-step { font-size: 12px; color: var(--ink-soft); margin: 8px 0 18px; }
+
+  #roota-root .rt-opt { display: block; width: 100%; text-align: left; padding: 13px 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; margin-top: 9px; font-family: 'Inter'; font-size: 14.5px; color: var(--ink); cursor: pointer; transition: border-color .15s, background .15s; }
+  #roota-root .rt-opt:hover { border-color: var(--sage); }
+  #roota-root .rt-opt.selected { border-color: var(--sage); background: rgba(82,105,92,.08); font-weight: 600; }
+  #roota-root .rt-opt:focus-visible, #roota-root button:focus-visible, #roota-root input:focus-visible, #roota-root textarea:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
+
+  #roota-root .rt-btn { width: 100%; padding: 14px 18px; border-radius: 12px; border: none; background: var(--sage-deep); color: #fff; font-weight: 600; font-size: 14.5px; cursor: pointer; margin-top: 18px; font-family: 'Inter'; }
+  #roota-root .rt-btn:disabled { opacity: .38; cursor: not-allowed; }
+  #roota-root .rt-btn.ghost { background: transparent; color: var(--sage-deep); border: 1px solid var(--line); margin-top: 10px; }
+  #roota-root .rt-row { display: flex; gap: 10px; }
+  #roota-root .rt-row .rt-btn { margin-top: 18px; }
+  #roota-root .rt-row .rt-btn.ghost { flex: 0 0 90px; }
+
+  #roota-root .rt-footer { text-align: center; margin-top: 22px; }
+  #roota-root .rt-footer a { font-size: 12px; color: var(--ink-soft); text-decoration: underline; }
+
+  #roota-root .rt-check { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: var(--ink); margin-top: 6px; }
+  #roota-root .rt-check input { margin-top: 3px; }
+
+  #roota-root .rt-spinner { width: 34px; height: 34px; margin: 6px auto 14px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--sage); animation: rtSpin .8s linear infinite; }
+
+  #roota-root .rt-checklist { margin-top: 16px; text-align: left; }
+  #roota-root .rt-check-line { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 14px; opacity: 0; animation: rtFadeIn .45s ease forwards; }
+  #roota-root .rt-check-mark { color: var(--sage); font-weight: 700; }
+
+  #roota-root .rt-kit-name { font-family: 'Fraunces', serif; font-weight: 600; font-size: 19px; }
+  #roota-root .rt-kit-items { margin: 10px 0; padding-left: 18px; font-size: 14px; color: var(--ink); }
+  #roota-root .rt-kit-items li { margin: 3px 0; }
+  #roota-root .rt-price { display: flex; align-items: baseline; gap: 10px; margin-top: 6px; }
+  #roota-root .rt-price-now { font-size: 22px; font-weight: 700; }
+  #roota-root .rt-price-old { font-size: 14px; color: var(--ink-soft); text-decoration: line-through; }
+  #roota-root .rt-timeline { font-size: 13px; color: var(--sage-deep); margin-top: 8px; font-weight: 600; }
+  #roota-root .rt-note { font-size: 12px; color: var(--ink-soft); margin-top: 10px; }
+  #roota-root .rt-disclaimer { font-size: 11.5px; color: var(--gold); margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 10px; }
+
+  #roota-root .rt-likert { margin-bottom: 20px; }
+  #roota-root .rt-likert:last-of-type { margin-bottom: 4px; }
+  #roota-root .rt-likert-q { font-size: 14px; font-weight: 500; margin-bottom: 10px; }
+  #roota-root .rt-scale { display: flex; justify-content: space-between; gap: 5px; }
+  #roota-root .rt-scale button { flex: 1; aspect-ratio: 1; min-width: 0; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-family: 'Inter'; font-size: 12.5px; color: var(--ink); cursor: pointer; }
+  #roota-root .rt-scale button.selected { background: var(--sage-deep); color: #fff; border-color: var(--sage-deep); }
+  #roota-root .rt-scale-labels { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--ink-soft); margin-top: 6px; }
+
+  #roota-root .rt-label { display: block; font-size: 13px; font-weight: 500; margin: 16px 0 6px; }
+  #roota-root .rt-input, #roota-root .rt-textarea { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--line); font-family: 'Inter'; font-size: 14px; color: var(--ink); background: #fff; }
+  #roota-root .rt-textarea { resize: vertical; }
+
+  #roota-root .rt-error { color: var(--danger); font-size: 13px; margin: 8px 0; }
+  #roota-root .rt-mini { font-size: 11px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  #roota-root .rt-table-wrap { overflow-x: auto; margin-top: 14px; }
+  #roota-root .rt-table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  #roota-root .rt-table th, #roota-root .rt-table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+
+  @keyframes rtFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes rtCardIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes rtSpin { to { transform: rotate(360deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    #roota-root * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+
+<div id="roota-root"></div>
+
+<script>
+// ROOTA quiz — research prototype logic
+(function () {
+  "use strict";
+
+  var LAB_PASSCODE = "roota-lab-2026"; // change this before sharing the researcher link
+
+  var QUESTIONS = [
+    { id: "texture", q: "Which best describes your hair texture?", type: "single", options: ["Straight", "Wavy", "Curly", "Coily"] },
+    { id: "thickness", q: "How would you describe your hair thickness?", type: "single", options: ["Fine", "Medium", "Thick"] },
+    { id: "scalp", q: "How does your scalp usually feel?", type: "single", options: ["Oily", "Dry", "Balanced", "Flaky / sensitive"] },
+    { id: "concerns", q: "What are your top hair concerns?", sub: "Pick up to 2.", type: "multi", max: 2, options: ["Hair fall", "Frizz", "Dandruff", "Slow growth", "Dryness", "Greying"] },
+    { id: "length", q: "What's your current hair length?", type: "single", options: ["Short", "Medium", "Long"] },
+    { id: "washFreq", q: "How often do you wash your hair?", type: "single", options: ["Daily", "Every other day", "2\u20133x a week", "Weekly or less"] },
+    { id: "heatTools", q: "How often do you use heat styling tools?", type: "single", options: ["Never", "Sometimes", "Often"] },
+    { id: "goal", q: "What's your main hair goal right now?", type: "single", options: ["Stop hair fall", "Boost growth", "Reduce frizz", "Repair damage", "Healthy maintenance"] },
+    { id: "age", q: "What's your age range?", type: "single", options: ["18\u201324", "25\u201334", "35\u201344", "45+"] },
+    { id: "gender", q: "How do you describe your gender?", sub: "Optional.", type: "single", options: ["Woman", "Man", "Non-binary", "Prefer not to say"] }
+  ];
+
+  var KITS = {
+    essentials: { name: "Essentials Duo", items: ["Shampoo", "Conditioner"], price: 1048, original: 1548, timeline: "Softer, more manageable hair in 4\u20135 weeks" },
+    growth: { name: "Growth Trio", items: ["Shampoo", "Conditioner", "Growth Serum"], price: 1847, original: 2747, timeline: "New baby hair visible in 6\u20138 weeks" },
+    complete: { name: "Complete Ritual", items: ["Shampoo", "Conditioner", "Serum", "Hair Mask", "Hair Oil"], price: 4795, original: 7195, timeline: "Salon-grade results in 3\u20134 weeks" }
+  };
+
+  var SURVEY_A = [
+    { id: "pers1", text: "This recommendation felt tailored specifically to me." },
+    { id: "pers2", text: "The kit feels like it was chosen just for my hair." },
+    { id: "pers3_r", text: "This felt like a generic, one-size-fits-all recommendation." },
+    { id: "trust1", text: "I trust this recommendation." },
+    { id: "trust2", text: "I believe this kit would work well for my hair." },
+    { id: "trust3", text: "I feel confident in this suggestion." },
+    { id: "trust4", text: "This recommendation seems credible." }
+  ];
+
+  var SCALE_LABELS = { left: "Strongly disagree", right: "Strongly agree" };
+
+  var state = {
+    screen: "consent",
+    qIndex: 0,
+    answers: {},
+    condition: null,
+    respondentId: uid(),
+    kit: null,
+    analysisStep: 0,
+    surveyA: {},
+    surveyB: { pi1: null, pi2: null, wtp: "", comment: "" },
+    consentTimestamp: null,
+    startTime: null,
+    labAuthed: false,
+    labResponses: null,
+    labLoading: false,
+    labError: null
+  };
+
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  function sleep(ms) {
+    return new Promise(function (res) { setTimeout(res, ms); });
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function determineKit(a) {
+    if (a.goal === "Stop hair fall" || a.goal === "Boost growth") return "growth";
+    if (a.goal === "Reduce frizz" || a.goal === "Repair damage") return "complete";
+    return "essentials";
+  }
+
+  function analysisTraits(a) {
+    var lines = [];
+    if (a.texture) lines.push("Texture \u2014 " + a.texture);
+    if (a.scalp) lines.push("Scalp \u2014 " + a.scalp);
+    if (a.concerns && a.concerns.length) lines.push("Top concern \u2014 " + a.concerns.join(", "));
+    if (a.goal) lines.push("Main goal \u2014 " + a.goal);
+    if (a.heatTools) lines.push("Heat styling \u2014 " + a.heatTools);
+    return lines;
+  }
+
+  async function assignCondition() {
+    try {
+      var counts;
+      try {
+        var r = await window.storage.get("condition-counts", true);
+        counts = r ? JSON.parse(r.value) : { high: 0, low: 0 };
+      } catch (e) {
+        counts = { high: 0, low: 0 };
+      }
+      var cond = counts.high <= counts.low ? "high" : "low";
+      counts[cond] = (counts[cond] || 0) + 1;
+      try {
+        await window.storage.set("condition-counts", JSON.stringify(counts), true);
+      } catch (e2) { /* best-effort */ }
+      return cond;
+    } catch (e) {
+      return Math.random() < 0.5 ? "high" : "low";
+    }
+  }
+
+  async function submitResponse() {
+    var payload = {
+      id: state.respondentId,
+      condition: state.condition,
+      kit: state.kit,
+      kitName: KITS[state.kit] ? KITS[state.kit].name : "",
+      answers: state.answers,
+      surveyA: state.surveyA,
+      surveyB: state.surveyB,
+      consentTimestamp: state.consentTimestamp,
+      startTime: state.startTime,
+      endTime: Date.now(),
+      durationSeconds: state.startTime ? Math.round((Date.now() - state.startTime) / 1000) : null
+    };
+    try {
+      await window.storage.set("response:" + state.respondentId, JSON.stringify(payload), true);
+    } catch (e) {
+      console.error("Failed to save response", e);
+    }
+  }
+
+  // ---------- actions ----------
+
+  function selectSingle(qid, value) {
+    state.answers[qid] = value;
+    render();
+  }
+
+  function toggleMulti(qid, value, max) {
+    var arr = state.answers[qid] || [];
+    if (arr.indexOf(value) !== -1) {
+      arr = arr.filter(function (v) { return v !== value; });
+    } else {
+      if (arr.length >= max) arr = arr.slice(1);
+      arr = arr.concat([value]);
+    }
+    state.answers[qid] = arr;
+    render();
+  }
+
+  function nextQuestion() {
+    if (state.qIndex < QUESTIONS.length - 1) {
+      state.qIndex++;
+      render();
+    } else {
+      enterAnalyzing();
+    }
+  }
+
+  function prevQuestion() {
+    if (state.qIndex > 0) {
+      state.qIndex--;
+      render();
+    } else {
+      state.screen = "consent";
+      render();
+    }
+  }
+
+  function enterAnalyzing() {
+    state.screen = "analyzing";
+    state.analysisStep = 0;
+    render();
+    (async function () {
+      var cond = await assignCondition();
+      state.condition = cond;
+      state.kit = determineKit(state.answers);
+      render();
+      if (cond === "high") {
+        var traits = analysisTraits(state.answers);
+        for (var i = 0; i < traits.length; i++) {
+          await sleep(360);
+          state.analysisStep = i + 1;
+          render();
+        }
+        await sleep(500);
+      } else {
+        await sleep(2200);
+      }
+      state.screen = "results";
+      render();
+    })();
+  }
+
+  function setLikert(bucket, id, value) {
+    state[bucket][id] = value;
+    render();
+  }
+
+  function goto(screen) {
+    state.screen = screen;
+    render();
+  }
+
+  function startQuiz() {
+    state.consentTimestamp = new Date().toISOString();
+    state.startTime = Date.now();
+    state.screen = "quiz";
+    state.qIndex = 0;
+    render();
+  }
+
+  function finishSurveyB() {
+    (async function () {
+      state.screen = "submitting";
+      render();
+      await submitResponse();
+      state.screen = "debrief";
+      render();
+    })();
+  }
+
+  function labTryLogin(pass) {
+    if (pass === LAB_PASSCODE) {
+      state.labAuthed = true;
+      state.screen = "lab-dashboard";
+      loadLabResponses();
+    } else {
+      state.labError = "Incorrect passcode.";
+    }
+    render();
+  }
+
+  async function loadLabResponses() {
+    state.labLoading = true;
+    state.labError = null;
+    render();
+    try {
+      var list = await window.storage.list("response:", true);
+      var keys = (list && list.keys) || [];
+      var items = [];
+      for (var i = 0; i < keys.length; i++) {
+        var k = typeof keys[i] === "string" ? keys[i] : keys[i].key;
+        try {
+          var r = await window.storage.get(k, true);
+          if (r && r.value) items.push(JSON.parse(r.value));
+        } catch (e) { /* skip unreadable entry */ }
+      }
+      items.sort(function (a, b) { return (b.endTime || 0) - (a.endTime || 0); });
+      state.labResponses = items;
+    } catch (e) {
+      state.labError = "Could not load responses.";
+      state.labResponses = [];
+    }
+    state.labLoading = false;
+    render();
+  }
+
+  async function deleteLabResponse(id) {
+    try {
+      await window.storage.delete("response:" + id, true);
+    } catch (e) { /* ignore */ }
+    loadLabResponses();
+  }
+
+  function csvEscape(v) {
+    var s = v == null ? "" : String(v);
+    if (/[",\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function downloadCsv() {
+    var rows = state.labResponses || [];
+    var cols = ["id", "condition", "kit", "texture", "thickness", "scalp", "concerns", "length", "washFreq", "heatTools", "goal", "age", "gender",
+      "pers1", "pers2", "pers3_r", "trust1", "trust2", "trust3", "trust4", "pi1", "pi2", "wtp", "comment", "durationSeconds", "consentTimestamp"];
+    var lines = [cols.join(",")];
+    rows.forEach(function (r) {
+      var a = r.answers || {}, sa = r.surveyA || {}, sb = r.surveyB || {};
+      var row = [
+        r.id, r.condition, r.kitName, a.texture, a.thickness, a.scalp,
+        (a.concerns || []).join("; "), a.length, a.washFreq, a.heatTools, a.goal, a.age, a.gender,
+        sa.pers1, sa.pers2, sa.pers3_r, sa.trust1, sa.trust2, sa.trust3, sa.trust4,
+        sb.pi1, sb.pi2, sb.wtp, sb.comment, r.durationSeconds, r.consentTimestamp
+      ].map(csvEscape);
+      lines.push(row.join(","));
+    });
+    var csv = "\uFEFF" + lines.join("\n");
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    var url = URL.createObjectURL(blob);
+    var a2 = document.createElement("a");
+    a2.href = url;
+    a2.download = "roota-quiz-responses.csv";
+    document.body.appendChild(a2);
+    a2.click();
+    document.body.removeChild(a2);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  // ---------- render helpers ----------
+
+  function progressBar() {
+    var pct = Math.round(((state.qIndex + 1) / QUESTIONS.length) * 100);
+    return '<div class="rt-progress"><div class="rt-progress-fill" style="width:' + pct + '%"></div></div>' +
+      '<div class="rt-step">Question ' + (state.qIndex + 1) + ' of ' + QUESTIONS.length + '</div>';
+  }
+
+  function likertItem(bucket, item) {
+    var val = state[bucket][item.id];
+    var buttons = "";
+    for (var n = 1; n <= 7; n++) {
+      buttons += '<button class="' + (val === n ? "selected" : "") + '" data-bucket="' + bucket + '" data-id="' + item.id + '" data-val="' + n + '">' + n + "</button>";
+    }
+    return '<div class="rt-likert">' +
+      '<div class="rt-likert-q">' + esc(item.text) + "</div>" +
+      '<div class="rt-scale">' + buttons + "</div>" +
+      '<div class="rt-scale-labels"><span>' + SCALE_LABELS.left + '</span><span>' + SCALE_LABELS.right + "</span></div>" +
+      "</div>";
+  }
+
+  // ---------- screens ----------
+
+  function screenConsent() {
+    return '' +
+      '<div class="rt-eyebrow">\u2726 Roota Hair Lab \u00b7 Research prototype</div>' +
+      '<h1 class="rt-h1">A short hair quiz, <span class="rt-em">for a study</span></h1>' +
+      '<div class="rt-card">' +
+      '<p class="rt-p"><strong>What this is:</strong> a short academic study on how people respond to personalised product recommendations. It takes about 4\u20136 minutes. No real product will be shipped or purchased.</p>' +
+      '<p class="rt-p"><strong>Your participation:</strong> voluntary and anonymous. You can stop at any point by closing this page. Your answers are used for research purposes only.</p>' +
+      '<p class="rt-p rt-muted">Researcher: [Your name] \u00b7 [Your institution] \u00b7 [Ethics/IRB approval number] \u00b7 [contact email]</p>' +
+      '<label class="rt-check"><input type="checkbox" id="consentBox"/> <span>I am 18 or older and agree to take part in this study.</span></label>' +
+      '<button class="rt-btn" id="startBtn" disabled>Start the quiz</button>' +
+      "</div>" +
+      '<div class="rt-footer"><a href="#lab">Researcher access</a></div>';
+  }
+
+  function screenQuiz() {
+    var q = QUESTIONS[state.qIndex];
+    var selected = state.answers[q.id];
+    var optsHtml = "";
+    q.options.forEach(function (opt) {
+      var isSel = q.type === "multi" ? (selected || []).indexOf(opt) !== -1 : selected === opt;
+      optsHtml += '<button class="rt-opt ' + (isSel ? "selected" : "") + '" data-qid="' + q.id + '" data-type="' + q.type + '" data-max="' + (q.max || 1) + '" data-val="' + esc(opt) + '">' + esc(opt) + "</button>";
+    });
+    var canNext = q.type === "multi" ? (selected && selected.length > 0) : !!selected;
+    return progressBar() +
+      '<div class="rt-card">' +
+      '<h2 class="rt-h2">' + esc(q.q) + "</h2>" +
+      (q.sub ? '<div class="rt-sub">' + esc(q.sub) + "</div>" : "") +
+      optsHtml +
+      '<div class="rt-row">' +
+      '<button class="rt-btn ghost" id="backBtn">Back</button>' +
+      '<button class="rt-btn" id="nextBtn" ' + (canNext ? "" : "disabled") + ">" + (state.qIndex === QUESTIONS.length - 1 ? "See my result" : "Next") + "</button>" +
+      "</div>" +
+      "</div>";
+  }
+
+  function screenAnalyzing() {
+    if (state.condition === "high") {
+      var traits = analysisTraits(state.answers);
+      var lines = "";
+      for (var i = 0; i < state.analysisStep; i++) {
+        lines += '<div class="rt-check-line"><span class="rt-check-mark">\u2713</span><span>' + esc(traits[i]) + "</span></div>";
+      }
+      return '<div class="rt-card rt-center">' +
+        '<div class="rt-eyebrow">Reading your answers</div>' +
+        '<h2 class="rt-h2">Building your profile\u2026</h2>' +
+        '<div class="rt-checklist">' + lines + "</div>" +
+        "</div>";
+    }
+    return '<div class="rt-card rt-center">' +
+      '<div class="rt-spinner"></div>' +
+      '<p class="rt-p">Preparing your kit\u2026</p>' +
+      "</div>";
+  }
+
+  function screenResults() {
+    var kit = KITS[state.kit];
+    var a = state.answers;
+    var high = state.condition === "high";
+    var headline, sub, note;
+    if (high) {
+      headline = "Built for your " + (a.texture || "").toLowerCase() + " hair";
+      sub = "Because your top concern is " + ((a.concerns || [])[0] || a.goal || "your goal").toLowerCase() + ", here\u2019s what we\u2019d recommend.";
+      note = "Formulated from your answers to " + QUESTIONS.length + " questions \u00b7 Profile #R" + state.respondentId.slice(-6).toUpperCase();
+    } else {
+      headline = "Our most-loved routine";
+      sub = "This is one of our best-selling kits.";
+      note = "Recommended by our team";
+    }
+    var itemsHtml = kit.items.map(function (it) { return "<li>" + esc(it) + "</li>"; }).join("");
+    return '<div class="rt-eyebrow">\u2726 Your result</div>' +
+      '<h1 class="rt-h1">' + esc(headline) + "</h1>" +
+      '<p class="rt-p">' + esc(sub) + "</p>" +
+      '<div class="rt-card">' +
+      '<div class="rt-kit-name">' + esc(kit.name) + "</div>" +
+      '<ul class="rt-kit-items">' + itemsHtml + "</ul>" +
+      '<div class="rt-price"><span class="rt-price-now">\u20b9' + kit.price.toLocaleString("en-IN") + '</span><span class="rt-price-old">\u20b9' + kit.original.toLocaleString("en-IN") + "</span></div>" +
+      '<div class="rt-timeline">' + esc(kit.timeline) + "</div>" +
+      '<div class="rt-note">' + esc(note) + "</div>" +
+      '<div class="rt-disclaimer">This is a research simulation \u2014 no real order will be placed.</div>' +
+      '<button class="rt-btn" id="toSurveyBtn">Continue</button>' +
+      "</div>";
+  }
+
+  function screenSurveyA() {
+    var allAnswered = SURVEY_A.every(function (it) { return state.surveyA[it.id]; });
+    var itemsHtml = SURVEY_A.map(function (it) { return likertItem("surveyA", it); }).join("");
+    return '<div class="rt-eyebrow">A few quick questions</div>' +
+      '<h2 class="rt-h2">About that recommendation</h2>' +
+      '<div class="rt-card">' + itemsHtml +
+      '<button class="rt-btn" id="toSurveyBBtn" ' + (allAnswered ? "" : "disabled") + ">Continue</button>" +
+      "</div>";
+  }
+
+  function screenSurveyB() {
+    var sb = state.surveyB;
+    var piItems = [{ id: "pi1", text: "I would consider buying this kit." }, { id: "pi2", text: "The likelihood of me purchasing this product is high." }];
+    var itemsHtml = piItems.map(function (it) { return likertItem("surveyB", it); }).join("");
+    var canSubmit = sb.pi1 && sb.pi2 && String(sb.wtp).trim() !== "";
+    return '<div class="rt-eyebrow">Last step</div>' +
+      '<h2 class="rt-h2">Purchase intent</h2>' +
+      '<div class="rt-card">' + itemsHtml +
+      '<label class="rt-label">How much (in \u20b9) would you be willing to pay for this kit?</label>' +
+      '<input type="number" min="0" class="rt-input" id="wtpInput" value="' + esc(sb.wtp) + '" placeholder="e.g. 1500"/>' +
+      '<label class="rt-label">Anything else you\u2019d like to share? (optional)</label>' +
+      '<textarea class="rt-textarea" id="commentInput" rows="3">' + esc(sb.comment) + "</textarea>" +
+      '<button class="rt-btn" id="submitBtn" ' + (canSubmit ? "" : "disabled") + ">Submit</button>" +
+      "</div>";
+  }
+
+  function screenSubmitting() {
+    return '<div class="rt-card rt-center"><div class="rt-spinner"></div><p class="rt-p">Saving your responses\u2026</p></div>';
+  }
+
+  function screenDebrief() {
+    return '<div class="rt-eyebrow">\u2726 Thank you</div>' +
+      '<h1 class="rt-h1">You\u2019re <span class="rt-em">done</span> \u2014 here\u2019s what this was about</h1>' +
+      '<div class="rt-card">' +
+      '<p class="rt-p">Roota isn\u2019t a real brand \u2014 this page is a research prototype. The study looks at how the way a recommendation is presented affects how personalised and trustworthy it feels, independent of the actual product shown.</p>' +
+      '<p class="rt-p">Some participants saw an analysis of their specific answers before their result; others saw the same underlying recommendation presented more generically. Comparing the two groups helps us understand the effect of perceived personalisation on trust.</p>' +
+      '<p class="rt-p rt-muted">If you have questions or would like your data removed, contact [your email]. Thank you for taking part.</p>' +
+      "</div>";
+  }
+
+  function screenLabLogin() {
+    return '<div class="rt-eyebrow">Researcher access</div>' +
+      '<h2 class="rt-h2">Enter passcode</h2>' +
+      '<div class="rt-card">' +
+      '<input type="password" class="rt-input" id="labPass" placeholder="Passcode"/>' +
+      (state.labError ? '<div class="rt-error">' + esc(state.labError) + "</div>" : "") +
+      '<button class="rt-btn" id="labLoginBtn">Enter</button>' +
+      '<div class="rt-footer"><a href="#" id="backToStudy">\u2190 Back to study</a></div>' +
+      "</div>";
+  }
+
+  function screenLabDashboard() {
+    if (state.labLoading) {
+      return '<div class="rt-card rt-center"><div class="rt-spinner"></div><p class="rt-p">Loading responses\u2026</p></div>';
+    }
+    var rows = state.labResponses || [];
+    var high = rows.filter(function (r) { return r.condition === "high"; }).length;
+    var low = rows.filter(function (r) { return r.condition === "low"; }).length;
+    var tableRows = rows.map(function (r) {
+      return "<tr><td>" + esc(r.id) + "</td><td>" + esc(r.condition) + "</td><td>" + esc(r.kitName) + "</td><td>" + esc(r.surveyB && r.surveyB.wtp) + '</td><td><button class="rt-mini" data-del="' + esc(r.id) + '">Delete</button></td></tr>';
+    }).join("");
+    return '<div class="rt-eyebrow">Researcher dashboard</div>' +
+      '<h2 class="rt-h2">' + rows.length + " responses</h2>" +
+      '<div class="rt-p rt-muted">High-personalisation: ' + high + " \u00b7 Low-personalisation / control: " + low + "</div>" +
+      '<div class="rt-card">' +
+      (state.labError ? '<div class="rt-error">' + esc(state.labError) + "</div>" : "") +
+      '<button class="rt-btn" id="csvBtn" ' + (rows.length ? "" : "disabled") + ">Download CSV</button>" +
+      '<button class="rt-btn ghost" id="refreshBtn">Refresh</button>' +
+      '<div class="rt-table-wrap"><table class="rt-table"><thead><tr><th>ID</th><th>Cond.</th><th>Kit</th><th>WTP</th><th></th></tr></thead><tbody>' + tableRows + "</tbody></table></div>" +
+      "</div>";
+  }
+
+  // ---------- master render ----------
+
+  function render() {
+    var root = document.getElementById("roota-root");
+    if (!root) return;
+    var html;
+    switch (state.screen) {
+      case "consent": html = screenConsent(); break;
+      case "quiz": html = screenQuiz(); break;
+      case "analyzing": html = screenAnalyzing(); break;
+      case "results": html = screenResults(); break;
+      case "surveyA": html = screenSurveyA(); break;
+      case "surveyB": html = screenSurveyB(); break;
+      case "submitting": html = screenSubmitting(); break;
+      case "debrief": html = screenDebrief(); break;
+      case "lab-login": html = screenLabLogin(); break;
+      case "lab-dashboard": html = screenLabDashboard(); break;
+      default: html = screenConsent();
+    }
+    root.innerHTML = '<div class="rt-shell">' + html + "</div>";
+    bindEvents();
+  }
+
+  function bindEvents() {
+    var root = document.getElementById("roota-root");
+    if (!root) return;
+
+    var consentBox = root.querySelector("#consentBox");
+    var startBtn = root.querySelector("#startBtn");
+    if (consentBox && startBtn) {
+      consentBox.addEventListener("change", function () { startBtn.disabled = !consentBox.checked; });
+      startBtn.addEventListener("click", startQuiz);
+    }
+
+    var labLink = root.querySelector('a[href="#lab"]');
+    if (labLink) {
+      labLink.addEventListener("click", function (e) { e.preventDefault(); goto("lab-login"); });
+    }
+    var backToStudy = root.querySelector("#backToStudy");
+    if (backToStudy) {
+      backToStudy.addEventListener("click", function (e) { e.preventDefault(); goto("consent"); });
+    }
+
+    root.querySelectorAll(".rt-opt").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var qid = btn.getAttribute("data-qid");
+        var type = btn.getAttribute("data-type");
+        var val = btn.getAttribute("data-val");
+        var max = parseInt(btn.getAttribute("data-max"), 10) || 1;
+        if (type === "multi") toggleMulti(qid, val, max);
+        else selectSingle(qid, val);
+      });
+    });
+
+    var backBtn = root.querySelector("#backBtn");
+    if (backBtn) backBtn.addEventListener("click", prevQuestion);
+    var nextBtn = root.querySelector("#nextBtn");
+    if (nextBtn) nextBtn.addEventListener("click", nextQuestion);
+
+    var toSurveyBtn = root.querySelector("#toSurveyBtn");
+    if (toSurveyBtn) toSurveyBtn.addEventListener("click", function () { goto("surveyA"); });
+
+    root.querySelectorAll(".rt-scale button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setLikert(btn.getAttribute("data-bucket"), btn.getAttribute("data-id"), parseInt(btn.getAttribute("data-val"), 10));
+      });
+    });
+
+    var toSurveyBBtn = root.querySelector("#toSurveyBBtn");
+    if (toSurveyBBtn) toSurveyBBtn.addEventListener("click", function () { goto("surveyB"); });
+
+    var wtpInput = root.querySelector("#wtpInput");
+    if (wtpInput) wtpInput.addEventListener("input", function () { state.surveyB.wtp = wtpInput.value; render(); });
+    var commentInput = root.querySelector("#commentInput");
+    if (commentInput) commentInput.addEventListener("input", function () { state.surveyB.comment = commentInput.value; });
+
+    var submitBtn = root.querySelector("#submitBtn");
+    if (submitBtn) submitBtn.addEventListener("click", finishSurveyB);
+
+    var labPass = root.querySelector("#labPass");
+    var labLoginBtn = root.querySelector("#labLoginBtn");
+    if (labLoginBtn && labPass) {
+      labLoginBtn.addEventListener("click", function () { labTryLogin(labPass.value); });
+      labPass.addEventListener("keydown", function (e) { if (e.key === "Enter") labTryLogin(labPass.value); });
+    }
+    var csvBtn = root.querySelector("#csvBtn");
+    if (csvBtn) csvBtn.addEventListener("click", downloadCsv);
+    var refreshBtn = root.querySelector("#refreshBtn");
+    if (refreshBtn) refreshBtn.addEventListener("click", loadLabResponses);
+    root.querySelectorAll("[data-del]").forEach(function (btn) {
+      btn.addEventListener("click", function () { deleteLabResponse(btn.getAttribute("data-del")); });
+    });
+  }
+
+  function init() {
+    if (window.location.hash === "#lab") state.screen = "lab-login";
+    render();
+  }
+
+  window.addEventListener("hashchange", function () {
+    if (window.location.hash === "#lab" && state.screen !== "lab-dashboard") {
+      goto("lab-login");
+    }
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
