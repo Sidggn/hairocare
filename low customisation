@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personalised Haircare Quiz</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f8f6f2;
+      color: #222;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 30px 20px 60px;
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .brand h1 {
+      font-size: 30px;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .brand p {
+      color: #666;
+      font-size: 15px;
+    }
+
+    .progress-wrapper {
+      margin-bottom: 30px;
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #777;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 7px;
+      background: #e3e0da;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      width: 12.5%;
+      background: #222;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-card {
+      background: white;
+      border-radius: 20px;
+      padding: 35px;
+      box-shadow: 0 8px 35px rgba(0,0,0,0.06);
+    }
+
+    .question-number {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .question {
+      font-size: 27px;
+      line-height: 1.3;
+      margin-bottom: 25px;
+    }
+
+    .options {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option {
+      border: 1px solid #ddd;
+      background: white;
+      border-radius: 12px;
+      padding: 17px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 15px;
+    }
+
+    .option:hover {
+      border-color: #222;
+      transform: translateY(-1px);
+    }
+
+    .option.selected {
+      background: #222;
+      color: white;
+      border-color: #222;
+    }
+
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 28px;
+      gap: 12px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 14px 24px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .back-btn {
+      background: #eee;
+      color: #222;
+    }
+
+    .next-btn {
+      background: #222;
+      color: white;
+      margin-left: auto;
+    }
+
+    .next-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* RESULTS */
+
+    .results {
+      display: none;
+    }
+
+    .result-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .result-header h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .result-header p {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .profile {
+      background: #222;
+      color: white;
+      padding: 25px;
+      border-radius: 16px;
+      margin-bottom: 30px;
+    }
+
+    .profile h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .profile p {
+      color: #ddd;
+      line-height: 1.6;
+    }
+
+    .products {
+      display: grid;
+      gap: 18px;
+    }
+
+    .product {
+      background: white;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    .product img {
+      width: 130px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #eee;
+    }
+
+    .product-info {
+      flex: 1;
+    }
+
+    .product-type {
+      font-size: 12px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .product-name {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .product-description {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #666;
+    }
+
+    .restart {
+      display: block;
+      margin: 30px auto 0;
+      background: #222;
+      color: white;
+    }
+
+    @media (max-width: 600px) {
+
+      .container {
+        padding: 20px 14px 40px;
+      }
+
+      .quiz-card {
+        padding: 24px 18px;
+      }
+
+      .question {
+        font-size: 23px;
+      }
+
+      .product {
+        align-items: flex-start;
+      }
+
+      .product img {
+        width: 95px;
+        height: 120px;
+      }
+
+      .product-name {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- BRAND -->
+
+  <div class="brand">
+    <h1>Find Your Haircare Routine</h1>
+    <p>Answer 8 simple questions to discover your personalised haircare solution.</p>
+  </div>
+
+
+  <!-- QUIZ -->
+
+  <div id="quizSection">
+
+    <div class="progress-wrapper">
+
+      <div class="progress-text">
+        <span id="questionCounter">Question 1 of 8</span>
+        <span id="percentage">13%</span>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+      </div>
+
+    </div>
+
+
+    <div class="quiz-card">
+
+      <div class="question-number" id="questionNumber">
+        Question 1
+      </div>
+
+      <h2 class="question" id="questionText"></h2>
+
+      <div class="options" id="options"></div>
+
+      <div class="navigation">
+
+        <button
+          class="back-btn"
+          id="backButton"
+          onclick="previousQuestion()"
+        >
+          Back
+        </button>
+
+        <button
+          class="next-btn"
+          id="nextButton"
+          onclick="nextQuestion()"
+          disabled
+        >
+          Next
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- RESULTS -->
+
+  <div class="results" id="resultsSection">
+
+    <div class="result-header">
+
+      <h2>Your Haircare Solution</h2>
+
+      <p>
+        Based on your answers, we have created a personalised routine
+        designed around your specific hair concerns.
+      </p>
+
+    </div>
+
+
+    <div class="profile">
+
+      <h3 id="profileTitle">
+        Your Hair Profile
+      </h3>
+
+      <p id="profileDescription">
+      </p>
+
+    </div>
+
+
+    <div class="products" id="productsContainer">
+    </div>
+
+
+    <button class="restart" onclick="restartQuiz()">
+      Retake Quiz
+    </button>
+
+  </div>
+
+</div>
+
+
+<script>
+
+const questions = [
+
+  {
+    question: "What is your biggest hair concern?",
+    options: [
+      { text: "Hair fall & thinning", value: "hairfall" },
+      { text: "Dandruff & itchy scalp", value: "dandruff" },
+      { text: "Dryness & frizz", value: "dryness" },
+      { text: "Weak & damaged hair", value: "damage" }
+    ]
+  },
+
+  {
+    question: "How would you describe your scalp?",
+    options: [
+      { text: "Oily", value: "oily" },
+      { text: "Dry", value: "dryscalp" },
+      { text: "Normal", value: "normal" },
+      { text: "Itchy or flaky", value: "itchy" }
+    ]
+  },
+
+  {
+    question: "How does your hair feel most of the time?",
+    options: [
+      { text: "Thin and weak", value: "thin" },
+      { text: "Dry and rough", value: "rough" },
+      { text: "Frizzy and difficult to manage", value: "frizzy" },
+      { text: "Healthy but lacking shine", value: "dull" }
+    ]
+  },
+
+  {
+    question: "How often do you experience hair fall?",
+    options: [
+      { text: "Rarely", value: "lowfall" },
+      { text: "Sometimes", value: "mediumfall" },
+      { text: "Frequently", value: "highfall" },
+      { text: "Almost every day", value: "severefall" }
+    ]
+  },
+
+  {
+    question: "How often do you wash your hair?",
+    options: [
+      { text: "Every day", value: "daily" },
+      { text: "2–3 times a week", value: "regular" },
+      { text: "Once a week", value: "weekly" },
+      { text: "Less than once a week", value: "rare" }
+    ]
+  },
+
+  {
+    question: "What is your hair texture?",
+    options: [
+      { text: "Straight", value: "straight" },
+      { text: "Wavy", value: "wavy" },
+      { text: "Curly", value: "curly" },
+      { text: "Very curly / coily", value: "coily" }
+    ]
+  },
+
+  {
+    question: "What result do you want most?",
+    options: [
+      { text: "Reduce hair fall", value: "growth" },
+      { text: "Control dandruff", value: "scalp" },
+      { text: "Smooth and control frizz", value: "smooth" },
+      { text: "Repair and strengthen hair", value: "repair" }
+    ]
+  },
+
+  {
+    question: "How would you rate the current condition of your hair?",
+    options: [
+      { text: "Very damaged", value: "verydamaged" },
+      { text: "Somewhat damaged", value: "damaged" },
+      { text: "Average", value: "average" },
+      { text: "Healthy", value: "healthy" }
+    ]
+  }
+
+];
+
+
+let currentQuestion = 0;
+
+let answers = [];
+
+
+// PRODUCT DATABASE
+
+const products = {
+
+  hairfall: {
+
+    title: "Hair Fall & Growth Support",
+
+    description:
+      "Your answers indicate that strengthening the roots and supporting healthier-looking hair growth should be your priority.",
+
+    shampoo: {
+      name: "Strength & Growth Shampoo",
+      image: "https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=500&q=80",
+      description:
+        "A gentle strengthening shampoo designed for weak and thinning hair."
+    },
+
+    serum: {
+      name: "Advanced Hair Growth Serum",
+      image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=500&q=80",
+      description:
+        "A lightweight scalp serum designed to support stronger-looking hair."
+    },
+
+    cream: {
+      name: "Hair Strengthening Cream",
+      image: "https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=500&q=80",
+      description:
+        "A nourishing cream that helps improve softness and manageability."
+    }
+
+  },
+
+
+  dandruff: {
+
+    title: "Scalp Balance & Dandruff Care",
+
+    description:
+      "Your responses indicate that scalp health and dandruff control should be the primary focus of your routine.",
+
+    shampoo: {
+      name: "Scalp Balance Anti-Dandruff Shampoo",
+      image: "https://images.unsplash.com/photo-1585232351009-aa87416fca90?auto=format&fit=crop&w=500&q=80",
+      description:
+        "A scalp-focused shampoo designed to cleanse excess oil and flakes."
+    },
+
+    serum: {
+      name: "Scalp Care Serum",
+      image: "https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=500&q=80",
+      description:
+        "A lightweight serum designed to support a healthier scalp environment."
+    },
+
+    cream: {
+      name: "Lightweight Scalp & Hair Cream",
+      image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80",
+      description:
+        "A light conditioning cream designed to improve hair softness without heaviness."
+    }
+
+  },
+
+
+  dryness: {
+
+    title: "Deep Hydration & Frizz Control",
+
+    description:
+      "Your hair appears to need additional moisture and conditioning to improve softness, smoothness and manageability.",
+
+    shampoo: {
+      name: "Hydrating Smooth Shampoo",
+      image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80",
+      description:
+        "A moisturising shampoo designed for dry and frizzy hair."
+    },
+
+    serum: {
+      name: "Anti-Frizz Hair Serum",
+      image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80",
+      description:
+        "A smoothing serum designed to reduce the appearance of frizz and flyaways."
+    },
+
+    cream: {
+      name: "Deep Moisture Hair Cream",
+      image: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=500&q=80",
+      description:
+        "A rich conditioning cream designed to improve softness and manageability."
+    }
+
+  },
+
+
+  damage: {
+
+    title: "Repair & Strengthening Routine",
+
+    description:
+      "Your answers indicate that your hair would benefit from a strengthening and repair-focused routine.",
+
+    shampoo: {
+      name: "Repair & Strength Shampoo",
+      image: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=500&q=80",
+      description:
+        "A gentle cleansing formula designed for weak and damaged hair."
+    },
+
+    serum: {
+      name: "Hair Repair Serum",
+      image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=500&q=80",
+      description:
+        "A repairing serum designed to improve the appearance of damaged hair."
+    },
+
+    cream: {
+      name: "Intensive Repair Hair Cream",
+      image: "https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=500&q=80",
+      description:
+        "A nourishing cream designed to improve softness and reduce the appearance of damage."
+    }
+
+  }
+
+};
+
+
+// DISPLAY QUESTION
+
+function displayQuestion() {
+
+  const q = questions[currentQuestion];
+
+  document.getElementById("questionNumber").innerText =
+    `Question ${currentQuestion + 1}`;
+
+  document.getElementById("questionCounter").innerText =
+    `Question ${currentQuestion + 1} of ${questions.length}`;
+
+  document.getElementById("questionText").innerText =
+    q.question;
+
+  const percentage =
+    Math.round(((currentQuestion + 1) / questions.length) * 100);
+
+  document.getElementById("percentage").innerText =
+    `${percentage}%`;
+
+  document.getElementById("progress").style.width =
+    `${percentage}%`;
+
+  const optionsContainer =
+    document.getElementById("options");
+
+  optionsContainer.innerHTML = "";
+
+  q.options.forEach((option, index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "option";
+
+    button.innerText = option.text;
+
+    if (
+      answers[currentQuestion] &&
+      answers[currentQuestion].value === option.value
+    ) {
+      button.classList.add("selected");
+    }
+
+    button.onclick = () => selectOption(option, button);
+
+    optionsContainer.appendChild(button);
+
+  });
+
+
+  document.getElementById("backButton").style.visibility =
+    currentQuestion === 0 ? "hidden" : "visible";
+
+  updateNextButton();
+
+}
+
+
+// SELECT OPTION
+
+function selectOption(option, button) {
+
+  answers[currentQuestion] = option;
+
+  document.querySelectorAll(".option").forEach(btn => {
+    btn.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+
+  updateNextButton();
+
+}
+
+
+// ENABLE / DISABLE NEXT
+
+function updateNextButton() {
+
+  const nextButton =
+    document.getElementById("nextButton");
+
+  nextButton.disabled =
+    !answers[currentQuestion];
+
+  if (currentQuestion === questions.length - 1) {
+    nextButton.innerText = "Get My Routine";
+  } else {
+    nextButton.innerText = "Next";
+  }
+
+}
+
+
+// NEXT QUESTION
+
+function nextQuestion() {
+
+  if (!answers[currentQuestion]) return;
+
+  if (currentQuestion < questions.length - 1) {
+
+    currentQuestion++;
+
+    displayQuestion();
+
+  } else {
+
+    showResults();
+
+  }
+
+}
+
+
+// PREVIOUS QUESTION
+
+function previousQuestion() {
+
+  if (currentQuestion > 0) {
+
+    currentQuestion--;
+
+    displayQuestion();
+
+  }
+
+}
+
+
+// DETERMINE RECOMMENDATION
+
+function calculateRecommendation() {
+
+  const values = answers.map(answer => answer.value);
+
+  let scores = {
+
+    hairfall: 0,
+
+    dandruff: 0,
+
+    dryness: 0,
+
+    damage: 0
+
+  };
+
+
+  values.forEach(value => {
+
+    if (
+      ["hairfall", "thin", "highfall", "severefall", "growth"]
+      .includes(value)
+    ) {
+      scores.hairfall++;
+    }
+
+    if (
+      ["dandruff", "itchy", "oily", "scalp"]
+      .includes(value)
+    ) {
+      scores.dandruff++;
+    }
+
+    if (
+      ["dryness", "dryscalp", "rough", "frizzy", "smooth"]
+      .includes(value)
+    ) {
+      scores.dryness++;
+    }
+
+    if (
+      ["damage", "verydamaged", "damaged", "repair"]
+      .includes(value)
+    ) {
+      scores.damage++;
+    }
+
+  });
+
+
+  let highest = "hairfall";
+
+  Object.keys(scores).forEach(category => {
+
+    if (scores[category] > scores[highest]) {
+      highest = category;
+    }
+
+  });
+
+
+  return highest;
+
+}
+
+
+// SHOW RESULTS
+
+function showResults() {
+
+  const recommendation =
+    calculateRecommendation();
+
+  const routine =
+    products[recommendation];
+
+  document.getElementById("quizSection").style.display =
+    "none";
+
+  document.getElementById("resultsSection").style.display =
+    "block";
+
+
+  document.getElementById("profileTitle").innerText =
+    routine.title;
+
+  document.getElementById("profileDescription").innerText =
+    routine.description;
+
+
+  const container =
+    document.getElementById("productsContainer");
+
+  container.innerHTML = "";
+
+
+  createProductCard(
+    "Step 1 — Shampoo",
+    routine.shampoo
+  );
+
+  createProductCard(
+    "Step 2 — Serum",
+    routine.serum
+  );
+
+  createProductCard(
+    "Step 3 — Hair Cream",
+    routine.cream
+  );
+
+}
+
+
+// CREATE PRODUCT CARD
+
+function createProductCard(type, product) {
+
+  const container =
+    document.getElementById("productsContainer");
+
+  const card =
+    document.createElement("div");
+
+  card.className = "product";
+
+  card.innerHTML = `
+
+    <img
+      src="${product.image}"
+      alt="${product.name}"
+    >
+
+    <div class="product-info">
+
+      <div class="product-type">
+        ${type}
+      </div>
+
+      <h3 class="product-name">
+        ${product.name}
+      </h3>
+
+      <p class="product-description">
+        ${product.description}
+      </p>
+
+    </div>
+
+  `;
+
+  container.appendChild(card);
+
+}
+
+
+// RESTART
+
+function restartQuiz() {
+
+  currentQuestion = 0;
+
+  answers = [];
+
+  document.getElementById("resultsSection").style.display =
+    "none";
+
+  document.getElementById("quizSection").style.display =
+    "block";
+
+  displayQuestion();
+
+}
+
+
+// START
+
+displayQuestion();
+
+</script>
+
+</body>
+</html>
